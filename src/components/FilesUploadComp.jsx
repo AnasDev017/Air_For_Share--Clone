@@ -13,7 +13,6 @@ export default function FileUpload() {
   const [loading, setLoading] = useState(false);
   const fileInput = useRef(null);
 
-  // 🧠 Load saved image URLs from Firestore on mount
   useEffect(() => {
     const fetchImages = async () => {
       try {
@@ -23,7 +22,7 @@ export default function FileUpload() {
         if (docSnap.exists()) {
           const data = docSnap.data();
           console.log("✅ Firestore data:", data);
-          setImageUrls(data.urls || []); // ✅ Access the correct field
+          setImageUrls(data.urls || []); 
         } else {
           console.log("⚠️ No document found in Firestore");
         }
@@ -36,13 +35,11 @@ export default function FileUpload() {
     fetchImages();
   }, []);
 
-  // 🧩 Handle File Selection
   const handleFileChange = (e) => {
     const selected = Array.from(e.target.files).slice(0, 2);
     setFiles(selected);
   };
 
-  // ☁️ Handle Upload to Cloudinary + Save to Firestore
   const handleSave = async () => {
     if (files.length === 0) return message.warning("⚠️ No files selected");
 
@@ -86,7 +83,6 @@ export default function FileUpload() {
     }
   };
 
-  // 🗑️ Clear all files (Firestore + UI)
   const handleClear = async () => {
     try {
       await deleteDoc(doc(db, "data", "image"));
